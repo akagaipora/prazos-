@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avaliador de Prazo de Objeto</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Cabeçalho -->
+        <header>
+            <h1>Avaliador de Prazo de Objeto</h1>
+            <div class="header-buttons">
+                <button id="btnRelatorio" class="btn-relatorio">Relatório</button>
+                <button id="btnImportarDados" class="btn-importar">Importar Dados</button>
+                <button id="btnExportarDados" class="btn-exportar">Exportar Dados</button>
+            </div>
+        </header>
+
+        <!-- Área principal de consulta -->
+        <main>
+            <div class="consulta-container">
+                <div class="input-group">
+                    <label for="inputObjeto">Objeto:</label>
+                    <input type="text" id="inputObjeto" placeholder="Digite ou escaneie o código do objeto" autofocus>
+                    <button id="btnAvaliar" class="btn-avaliar">Avaliar</button>
+                </div>
+            </div>
+
+            <!-- Área de resultado -->
+            <div id="resultadoContainer" class="resultado-container hidden">
+                <div id="statusCard" class="status-card">
+                    <div class="status-header">
+                        <h2 id="statusTitulo">Status do Objeto</h2>
+                        <div id="statusIndicador" class="status-indicador"></div>
+                    </div>
+                    <div class="status-content">
+                        <div class="objeto-info">
+                            <strong id="objetoCodigo"></strong>
+                        </div>
+                        <div class="prazo-info">
+                            <div class="prazo-data">
+                                <span class="label">Prazo máximo:</span>
+                                <span id="prazoData" class="data"></span>
+                            </div>
+                            <div class="dias-restantes">
+                                <span id="diasRestantes" class="dias"></span>
+                            </div>
+                        </div>
+                        <div id="statusMensagem" class="status-mensagem"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal para importar dados -->
+    <div id="modalImportar" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Importar Banco de Dados</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p>Cole os dados do banco separados por TAB (uma linha por objeto) ou importe um arquivo JSON:</p>
+                <input type="file" id="fileInputJson" accept=".json" style="margin-bottom: 15px;">
+                <button id="btnImportarArquivoJson" class="btn-processar">Importar JSON do Arquivo</button>
+                <textarea id="textareaDados" placeholder="Cole aqui os dados do banco de dados..."></textarea>
+                <div class="modal-actions">
+                    <button id="btnProcessarDados" class="btn-processar">Processar Dados Colados</button>
+                    <button id="btnCancelar" class="btn-cancelar">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para relatório -->
+    <div id="modalRelatorio" class="modal">
+        <div class="modal-content modal-relatorio">
+            <div class="modal-header">
+                <h2>Relatório de Objetos</h2>
+                <span class="close-relatorio">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="relatorio-container">
+                    <!-- Resumo Geral -->
+                    <div class="relatorio-secao">
+                        <h3>📊 Resumo Geral</h3>
+                        <div class="resumo-cards">
+                            <div class="resumo-card total">
+                                <div class="card-numero" id="totalObjetos">0</div>
+                                <div class="card-label">Total de Objetos</div>
+                            </div>
+                            <div class="resumo-card vencidos">
+                                <div class="card-numero" id="totalVencidos">0</div>
+                                <div class="card-label">Vencidos</div>
+                            </div>
+                            <div class="resumo-card vence-hoje">
+                                <div class="card-numero" id="totalVenceHoje">0</div>
+                                <div class="card-label">Vence Hoje</div>
+                            </div>
+                            <div class="resumo-card no-prazo">
+                                <div class="card-numero" id="totalNoPrazo">0</div>
+                                <div class="card-label">No Prazo</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Por Status de Prazo -->
+                    <div class="relatorio-secao">
+                        <h3>⏰ Por Status de Prazo</h3>
+                        <div class="tabela-container">
+                            <table id="tabelaStatus" class="relatorio-tabela">
+                                <thead>
+                                    <tr>
+                                        <th>Status</th>
+                                        <th>Quantidade</th>
+                                        <th>Percentual</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Por Siglas Iniciais -->
+                    <div class="relatorio-secao">
+                        <h3>🏷️ Por Siglas Iniciais</h3>
+                        <div class="tabela-container">
+                            <table id="tabelaSiglas" class="relatorio-tabela">
+                                <thead>
+                                    <tr>
+                                        <th>Sigla</th>
+                                        <th>Quantidade</th>
+                                        <th>Percentual</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="modal-actions">
+                    <button id="btnExportarRelatorio" class="btn-exportar">Exportar Relatório</button>
+                    <button id="btnFecharRelatorio" class="btn-cancelar">Fechar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay do modal -->
+    <div id="modalOverlay" class="modal-overlay"></div>
+
+    <script src="script-otimizado.js"></script>
+</body>
+</html>
+
