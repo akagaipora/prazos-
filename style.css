@@ -661,3 +661,89 @@ main {
     }
 }
 
+
+/* ✅ Melhorias Responsivas Extras */
+
+/* Telas até 992px (tablets e menores) */
+@media (max-width: 992px) {
+    header h1 {
+        font-size: 2.3rem;
+    }
+
+    main {
+        padding: 25px;
+    }
+
+    .status-card {
+        padding: 25px;
+    }
+}
+
+/* Telas até 768px (celulares grandes) */
+@media (max-width: 768px) {
+    .header-buttons {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .btn-relatorio,
+    .btn-importar,
+    .btn-exportar,
+    .btn-avaliar {
+        width: 100%;
+        max-width: 330px;
+        font-size: 1.1rem;
+        padding: 14px;
+    }
+
+    .relatorio-container,
+    .modal-content.modal-relatorio {
+        max-height: 85vh;
+        overflow-y: auto;
+    }
+
+    /* Tabelas com scroll horizontal */
+    .tabela-container {
+        overflow-x: auto;
+    }
+
+    .relatorio-tabela {
+        min-width: 600px;
+    }
+}
+
+/* Telas até 480px (celulares pequenos) */
+@media (max-width: 480px) {
+    body {
+        padding: 0;
+    }
+
+    header h1 {
+        font-size: 1.8rem;
+        text-align: center;
+    }
+
+    #inputObjeto {
+        width: 100%;
+        font-size: 1.2rem;
+        padding: 12px;
+    }
+
+    .status-card {
+        padding: 20px;
+    }
+
+    #statusTitulo {
+        font-size: 1.6rem;
+    }
+
+    .dias-restantes {
+        font-size: 1.6rem;
+    }
+
+    .modal-content {
+        width: 95%;
+        margin: 15% auto;
+        padding: 10px;
+    }
+}
